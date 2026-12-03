@@ -112,6 +112,7 @@ dialog#deck::backdrop{background:rgba(22,18,26,.75)}
 footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:820px){.hero .wrap,.about .wrap,.game .wrap{grid-template-columns:minmax(0,1fr)}.xp li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav b{width:100%}.fig{aspect-ratio:4/3}.strip img{height:clamp(260px,48vh,420px)}}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 .dcfb .lede{max-width:62ch;margin:0 0 26px;color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .dtool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:34px}
@@ -190,7 +191,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
     </div>
 
     <h3 class="sub">Forecast drivers <button type="button" class="link" id="autoBtn">Reset to auto from history</button></h3>
-    <p class="note">Auto: revenue growth starts at the 3-year average and fades to terminal growth; other ratios use the 3-year average. All values in %.</p>
+    <p class="note">Auto: revenue growth starts at the 3-year average and fades to terminal growth; other ratios use the 3-year average. All values in %. On a phone, swipe the tables sideways to see every year.</p>
     <div class="scroll"><table class="dt" id="drvT"></table></div>
 
     <div class="cols">
@@ -270,7 +271,7 @@ function buildInputs(){
   const yrs=S.co.years,ly=yrs[yrs.length-1];
   const fy=[1,2,3,4,5].map(k=>`FY${ly+k}E`);
   $('drvT').innerHTML=`<thead><tr><th>Driver</th>${fy.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>`+
-    DRV.map(([k,l])=>`<tr><td>${l}</td>${[0,1,2,3,4].map(i=>`<td><input type="number" step="0.1" inputmode="decimal" data-k="${k}" data-i="${i}" aria-label="${l} ${fy[i]}" value="${S.A[k][i]}"></td>`).join('')}</tr>`).join('')+'</tbody>';
+    DRV.map(([k,l])=>`<tr><td>${l}</td>${[0,1,2,3,4].map(i=>`<td><input type="number" step="0.1" inputmode="decimal" data-k="${k}" data-i="${i}" aria-label="${l} ${fy[i]}" value="${+S.A[k][i].toFixed(2)}"></td>`).join('')}</tr>`).join('')+'</tbody>';
   $('waccF').innerHTML=WF.map(([k,l])=>`<label class="fld"><span>${l}</span><input type="number" step="0.01" inputmode="decimal" data-w="${k}" value="${S.W[k]}"></label>`).join('')+
     `<div class="fld"><span>WACC</span><output id="wOut"></output></div>`;
   $('termF').innerHTML=`<label class="fld"><span>Terminal growth (%)</span><input type="number" step="0.1" inputmode="decimal" id="gIn" value="${S.g}"></label>`+
