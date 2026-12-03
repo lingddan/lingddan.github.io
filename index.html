@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dani Lo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,11 +14,11 @@
    PICTURE: dusk-sky hero with a ball arcing over the net along a dotted trajectory
    COLOUR and TYPE: dusk lavender-pink, plum ink, forest green support, Kiyomizu vermilion accent; Instrument Serif + Inter
    LAYOUT: hero, about, work, experience, swipeable photo strip, game, contact */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f7f4f6,#16121a);--ink:light-dark(#2a2230,#efe8ee);--mute:light-dark(#6d6272,#b3a8b6);
-  --line:light-dark(#e4dce3,#30283a);--card:light-dark(#fffdfe,#1e1924);--soft:light-dark(#efe7ec,#1c1720);
+:root{color-scheme:light;
+  --bg:#f7f4f6;--ink:#2a2230;--mute:#6d6272;
+  --line:#e4dce3;--card:#fffdfe;--soft:#efe7ec;
   --ver:#d4462a;--forest:#2f4232;--plum:#2a2230}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
