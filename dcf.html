@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dani Lo · DCF tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, warm, observant student-analyst with a playful streak
+   IDEA: a volleyball set at dusk, where the arc of the ball doubles as a chart line
+   PICTURE: dusk-sky hero with a ball arcing over the net along a dotted trajectory
+   COLOUR and TYPE: dusk lavender-pink, plum ink, forest green support, Kiyomizu vermilion accent; Instrument Serif + Inter
+   LAYOUT: hero, about, work, experience, swipeable photo strip, game, contact */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7f4f6,#16121a);--ink:light-dark(#2a2230,#efe8ee);--mute:light-dark(#6d6272,#b3a8b6);
+  --line:light-dark(#e4dce3,#30283a);--card:light-dark(#fffdfe,#1e1924);--soft:light-dark(#efe7ec,#1c1720);
+  --ver:#d4462a;--forest:#2f4232;--plum:#2a2230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:22px}
+h3{font-size:26px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+nav b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;margin-right:auto}
+nav a{text-decoration:none;font-size:14px;color:var(--mute);padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ver)}
+.hero{background:linear-gradient(170deg,#cfc8dc 0%,#e6cfd3 55%,#efc9bd 100%);color:var(--plum)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(64px,10vw,124px);line-height:.92;margin-bottom:18px}
+.hero h1 i{font-style:italic}
+.hero p{font-size:17px;max-width:32em;margin:0 0 26px;color:#43384a}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;border:1px solid var(--plum);font-size:15px}
+.btn.pri{background:var(--plum);color:#f7f4f6}
+.btn:focus-visible{outline:2px solid var(--ver);outline-offset:3px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.45)}
+.fig{position:relative;aspect-ratio:6/5;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.about p{margin:0 0 16px;max-width:62ch}
+.facts{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts span{color:var(--mute)}.facts strong{text-align:right;font-weight:500}
+.next{margin-top:22px;padding:16px 20px;border-radius:4px;background:var(--soft);display:flex;gap:14px;align-items:center}
+.next svg{flex:none}
+.next b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;display:block;line-height:1.1}
+.next small{color:var(--mute);font-size:13px}
+.work{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.card .k{font-size:13px;color:var(--mute)}
+.card p{margin:0}
+.stat{display:flex;gap:28px;flex-wrap:wrap;padding:14px 0;border-block:1px solid var(--line)}
+.stat div{display:flex;flex-direction:column}
+.stat b{font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;line-height:1;color:var(--ver)}
+.stat small{font-size:13px;color:var(--mute)}
+.card .more{margin-top:auto;font-size:14px;color:var(--mute)}
+.cbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.sbtn.ghost{background:transparent;color:var(--ink)}
+.sbtn:focus-visible{outline:2px solid var(--ver);outline-offset:3px}
+dialog#deck{width:min(1100px,96vw);max-height:94vh;padding:16px;border:0;border-radius:8px;background:#16121a;color:#efe8ee}
+dialog#deck::backdrop{background:rgba(22,18,26,.75)}
+.dtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;color:#b3a8b6}
+#deck .ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(239,232,238,.4);background:transparent;color:#efe8ee;font-size:18px;cursor:pointer}
+#deck .ctl button:hover,#deck .ctl button:focus-visible{background:#efe8ee;color:#16121a;outline:none}
+.dstrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;outline:none}
+.dstrip figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.dstrip img{width:100%;height:auto;border-radius:4px}
+.xp{list-style:none;padding:0;margin:0}
+.xp li{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:6px 36px;padding:24px 0;border-bottom:1px solid var(--line)}
+.xp time{color:var(--mute);font-size:14px;white-space:nowrap}
+.xp h3{font-size:24px;margin-bottom:2px}
+.xp .org{color:var(--mute);font-size:15px;margin-bottom:8px}
+.xp p{margin:0;max-width:66ch}
+.photos{background:var(--forest);color:#eef0e8}
+.photos .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.photos h2{margin:0}
+.photos .intro{color:#c9d1c2;max-width:46ch;margin:8px 0 0}
+.ctl{display:flex;align-items:center;gap:10px}
+.ctl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(238,240,232,.5);background:transparent;color:#eef0e8;font-size:20px;cursor:pointer}
+.ctl button:hover,.ctl button:focus-visible{background:#eef0e8;color:var(--forest);outline:none}
+.ctl span{font-size:14px;color:#c9d1c2;min-width:3.5em;text-align:center}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;outline:none}
+.strip figure{flex:none;margin:0;scroll-snap-align:start}
+.strip img{height:clamp(300px,58vh,540px);width:auto;max-width:86vw;object-fit:cover;border-radius:3px}
+.strip figcaption{font-size:13px;color:#b7c1b0;padding-top:8px}
+.game{background:linear-gradient(180deg,#cfc8dc,#efc9bd);color:var(--plum)}
+.game .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);align-items:center}
+.game p{margin:0 0 18px;max-width:34ch}
+.score{display:flex;gap:30px}
+.score div{display:flex;flex-direction:column}.score b{font-family:"Instrument Serif",serif;font-weight:400;font-size:56px;line-height:1}
+.score small{font-size:13px;color:#5d5163}
+.pit{position:relative;height:clamp(360px,52vh,480px);border-radius:6px;overflow:hidden;background:linear-gradient(#f3ecf2,#e8dbe3);touch-action:none;cursor:pointer;box-shadow:0 24px 48px -28px rgba(42,34,48,.6)}
+.pit canvas{position:absolute;inset:0;width:100%;height:100%}
+.pit .msg{position:absolute;left:0;right:0;top:22px;text-align:center;font-weight:500;color:#5d5163;pointer-events:none}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:flex-end}
+.contact a{font-family:"Instrument Serif",serif;font-size:clamp(24px,3.4vw,34px);text-decoration-color:var(--ver);text-underline-offset:6px;overflow-wrap:anywhere}
+.contact small{display:block;color:var(--mute);font-size:14px;margin-bottom:2px}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:820px){.hero .wrap,.about .wrap,.game .wrap{grid-template-columns:minmax(0,1fr)}.xp li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav b{width:100%}.fig{aspect-ratio:4/3}.strip img{height:clamp(260px,48vh,420px)}}
+.dcfb .lede{max-width:62ch;margin:0 0 26px;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dtool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:34px}
+.dpanel,.dres{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px}
+.tkrow{display:flex;flex-wrap:wrap;gap:10px}
+.tkrow input{flex:1 1 160px;min-height:44px;font:16px Inter,sans-serif;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);text-transform:uppercase}
+.tkrow input:focus-visible,.keybox input:focus-visible,.dt input:focus-visible,.fld input:focus-visible,.fld select:focus-visible{outline:2px solid var(--ver);outline-offset:1px}
+.status{font-size:14px;color:var(--mute);margin:14px 0 0}
+.status.err{color:var(--ver)}
+.keybox{margin-top:14px;font-size:14px}
+.keybox summary{cursor:pointer;color:var(--mute);min-height:32px}
+.keybox p{color:var(--mute);margin:8px 0}
+.keybox label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.keybox input{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.big small{display:block;color:var(--mute);font-size:14px}
+.big b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(52px,7vw,72px);line-height:1;color:var(--ver);margin:6px 0}
+.big span{font-size:14px;color:var(--mute)}
+.kv{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line)}
+.kv li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv span{color:var(--mute)}.kv strong{font-weight:500;white-space:nowrap}
+.sub{font-size:28px;margin:30px 0 8px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.link{background:none;border:0;padding:6px 0;color:var(--ver);font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.note{font-size:14px;color:var(--mute);margin:0 0 12px}
+.dt{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+.dt th,.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.dt th:first-child,.dt td:first-child{text-align:left;white-space:normal;min-width:170px}
+.dt thead th{font-weight:600;color:var(--mute);font-size:13px}
+.dt input{width:84px;min-height:40px;font:16px Inter,sans-serif;text-align:right;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:#fffbe6;color:#2a2230}
+.dt tr.tot td{font-weight:600;border-top:1px solid var(--ink)}
+.sens td.c{background:var(--soft);font-weight:600;color:var(--ver)}
+.sens th{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
+.fields{display:grid;gap:0}
+.fld{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fld span{color:var(--mute)}
+.fld input,.fld select{width:110px;min-height:40px;font:16px Inter,sans-serif;text-align:right;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:#fffbe6;color:#2a2230}
+.fld select{width:170px;text-align:left}
+.fld output{font-weight:600}
+.dl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.dl span{color:var(--mute);font-size:14px;max-width:52ch}
+@media(max-width:820px){.dtool{grid-template-columns:minmax(0,1fr)}}
+.ptitle{font-size:clamp(40px,6vw,64px);margin-bottom:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Dani Lo</b><a href="index.html">← Back to main page</a><a href="dcf/Dani_Lo_Automated_DCF.xlsx">Excel model</a></div></nav>
+<main class="band dcfb" id="dcf">
+  <div class="wrap">
+    <h1 class="ptitle">Automated DCF</h1>
+    <p class="lede">Type a US ticker to pull five years of financials, or start from my Cisco valuation. Every assumption is editable and the price, forecast and sensitivity update as you type.</p>
+    <div class="dtool">
+      <div class="dpanel">
+        <form id="tkForm" class="tkrow" autocomplete="off">
+          <label for="tk" class="sr">Ticker</label>
+          <input id="tk" placeholder="Ticker, e.g. AAPL" maxlength="10">
+          <button type="submit" class="sbtn">Load</button>
+          <button type="button" class="sbtn ghost" id="cscoBtn">Cisco example</button>
+        </form>
+        <p class="status" id="dstatus">Showing Cisco Systems (FY2022–FY2026 actuals) with our RSM332 base case.</p>
+        <details class="keybox"><summary>Data source settings</summary>
+          <p>Live data comes from Financial Modeling Prep. Its free plan allows 250 requests a day and covers 5 years of annual statements for US companies; each ticker uses 4 requests.</p>
+          <label for="apikey">Your FMP API key (saved in this browser only)</label>
+          <input id="apikey" placeholder="Paste a free key from financialmodelingprep.com">
+        </details>
+      </div>
+      <div class="dres" aria-live="polite">
+        <div class="big"><small id="rName">Cisco Systems, Inc.</small><b id="rPrice">$0.00</b><span id="rUp">implied share price</span></div>
+        <ul class="kv">
+          <li><span>Current price</span><strong id="rCur"></strong></li>
+          <li><span>Enterprise value ($mm)</span><strong id="rEV"></strong></li>
+          <li><span>Equity value ($mm)</span><strong id="rEq"></strong></li>
+          <li><span>WACC</span><strong id="rW"></strong></li>
+          <li><span>Terminal value % of EV</span><strong id="rTV"></strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Forecast drivers <button type="button" class="link" id="autoBtn">Reset to auto from history</button></h3>
+    <p class="note">Auto: revenue growth starts at the 3-year average and fades to terminal growth; other ratios use the 3-year average. All values in %.</p>
+    <div class="scroll"><table class="dt" id="drvT"></table></div>
+
+    <div class="cols">
+      <div>
+        <h3 class="sub">Discount rate</h3>
+        <div class="fields" id="waccF"></div>
+      </div>
+      <div>
+        <h3 class="sub">Terminal value</h3>
+        <div class="fields" id="termF"></div>
+        <label class="fld"><span>Method</span><select id="method"><option value="3">Average of both</option><option value="1">Gordon growth</option><option value="2">Exit multiple</option></select></label>
+      </div>
+    </div>
+
+    <h3 class="sub">Free cash flow ($ millions)</h3>
+    <div class="scroll"><table class="dt num" id="fcfT"></table></div>
+
+    <h3 class="sub">Sensitivity: implied price by WACC and terminal growth</h3>
+    <div class="scroll"><table class="dt num sens" id="senT"></table></div>
+
+    <div class="dl">
+      <a class="sbtn" href="dcf/Dani_Lo_Automated_DCF.xlsx">Download the Excel model</a>
+      <span>Paste any company's historicals into the Inputs tab and the forecast, DCF and sensitivity build themselves.</span>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 Dani Lo · Toronto</div></footer>
+<script>
+{
+/* ---------- Automated DCF ---------- */
+const DEFAULT_KEY=''; // optional: put your own FMP key here when you host the site (visitors can see it)
+const CISCO={name:'Cisco Systems, Inc.',ticker:'CSCO',years:[2022,2023,2024,2025,2026],
+  rev:[51557,56998,53803,56654,63325],cogs:[19309,21245,18975,19864,22465],opex:[18279,20722,22647,25030,25492],
+  da:[1957,1726,2507,2811,2540],taxr:[2665/13969,2705/15031,1914/12181,920/11760,2742/15368],
+  capex:[477,849,670,905,1410],nwc:[-10035,-11491,-12134,-12160,-11819],price:95.64,shares:3937,cash:7218,debt:31185};
+const CISCO_A={growth:[13.4241,10.9877,8.5073,6,3.4858],cogs:[36.1054,35.8364,35.5493,35.606,35.7145],opex:[38.0007,38.0005,38.0003,38.0001,38.0004],tax:[15.4002,15.3999,15.3998,15.4001,15.4001],da:[4.0913,4.1504,4.3748,4.3178,4.189],capex:[1.4968,1.6112,1.6355,1.7135,1.7367],nwc:[-20.4606,-20.6604,-20.7608,-20.4014,-20.1896]};
+const CISCO_W={rf:5.07,beta:1,mrp:4.42,kd:5.74,tr:15.4,dc:31.4};
+const DRV=[['growth','Revenue growth'],['cogs','Cost of revenue % of revenue'],['opex','Operating expenses % of revenue (incl. D&A)'],['tax','Tax rate on EBIT'],['da','D&A % of revenue'],['capex','Capex % of revenue'],['nwc','Net working capital % of revenue']];
+const WF=[['rf','Risk-free rate (%)'],['beta','Beta'],['mrp','Market risk premium (%)'],['kd','Pre-tax cost of debt (%)'],['tr','Tax rate for debt (%)'],['dc','Target debt / capital (%)']];
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S={co:CISCO,A:clone(CISCO_A),W:clone(CISCO_W),g:2,mult:23.4,method:3};
+const $=id=>document.getElementById(id);
+const avg=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+const last3=a=>a.slice(-3);
+const f0=n=>{const s=Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:0});return n<-0.5?`(${s})`:s};
+const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pc=(n,d=1)=>(n*100).toFixed(d)+'%';
+function autoA(co,g){
+  const gr=co.rev.slice(1).map((r,i)=>r/co.rev[i]-1);
+  const g1=avg(last3(gr))*100;
+  const ratio=k=>avg(last3(co[k].map((v,i)=>v/co.rev[i])))*100;
+  const flat=v=>[v,v,v,v,v].map(x=>+x.toFixed(2));
+  return {growth:[0,1,2,3,4].map(t=>+(g1+(g-g1)*t/5).toFixed(2)),cogs:flat(ratio('cogs')),opex:flat(ratio('opex')),
+    tax:flat(avg(last3(co.taxr))*100),da:flat(ratio('da')),capex:flat(ratio('capex')),nwc:flat(ratio('nwc'))};
+}
+function wacc(W){const ke=(W.rf+W.beta*W.mrp)/100,kd=W.kd/100*(1-W.tr/100),dc=W.dc/100;return (1-dc)*ke+dc*kd}
+function model(){
+  const co=S.co,A=S.A,w=wacc(S.W),g=S.g/100,n=co.rev.length;
+  let rev=co.rev[n-1],nwcP=co.nwc[n-1];const rows=[];
+  for(let t=0;t<5;t++){
+    rev=rev*(1+A.growth[t]/100);
+    const cogs=rev*A.cogs[t]/100,opex=rev*A.opex[t]/100,ebit=rev-cogs-opex,da=rev*A.da[t]/100,ebitda=ebit+da;
+    const tax=Math.max(0,ebit)*A.tax[t]/100,nopat=ebit-tax,capex=rev*A.capex[t]/100,nwc=rev*A.nwc[t]/100,dn=nwc-nwcP;nwcP=nwc;
+    const fcf=nopat+da-capex-dn,df=1/Math.pow(1+w,t+1);
+    rows.push({rev,ebit,ebitda,nopat,da,capex,dn,fcf,pv:fcf*df});
+  }
+  const val=(w,g)=>{
+    const pv=rows.reduce((s,r,t)=>s+r.fcf/Math.pow(1+w,t+1),0),d5=Math.pow(1+w,5);
+    const gord=w>g?rows[4].fcf*(1+g)/(w-g)/d5:0,ex=S.mult*rows[4].ebitda*(1+g)/d5;
+    const tv=S.method==1?gord:S.method==2?ex:(gord+ex)/2,ev=pv+tv,eq=ev+co.cash-co.debt;
+    return {pv,tv,ev,eq,price:co.shares?eq/co.shares:0};
+  };
+  return {rows,w,g,...val(w,g),val};
+}
+function buildInputs(){
+  const yrs=S.co.years,ly=yrs[yrs.length-1];
+  const fy=[1,2,3,4,5].map(k=>`FY${ly+k}E`);
+  $('drvT').innerHTML=`<thead><tr><th>Driver</th>${fy.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>`+
+    DRV.map(([k,l])=>`<tr><td>${l}</td>${[0,1,2,3,4].map(i=>`<td><input type="number" step="0.1" inputmode="decimal" data-k="${k}" data-i="${i}" aria-label="${l} ${fy[i]}" value="${S.A[k][i]}"></td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('waccF').innerHTML=WF.map(([k,l])=>`<label class="fld"><span>${l}</span><input type="number" step="0.01" inputmode="decimal" data-w="${k}" value="${S.W[k]}"></label>`).join('')+
+    `<div class="fld"><span>WACC</span><output id="wOut"></output></div>`;
+  $('termF').innerHTML=`<label class="fld"><span>Terminal growth (%)</span><input type="number" step="0.1" inputmode="decimal" id="gIn" value="${S.g}"></label>`+
+    `<label class="fld"><span>Exit EV/EBITDA (x)</span><input type="number" step="0.1" inputmode="decimal" id="mIn" value="${S.mult}"></label>`;
+  $('method').value=String(S.method);
+}
+function render(){
+  const m=model(),co=S.co,yrs=co.years,ly=yrs[yrs.length-1];
+  $('rName').textContent=`${co.name} (${co.ticker})`;
+  $('rPrice').textContent=usd(m.price);
+  const up=co.price?m.price/co.price-1:0;
+  $('rUp').textContent=`implied share price, ${up>=0?'+':''}${pc(up)} vs current`;
+  $('rCur').textContent=usd(co.price);$('rEV').textContent=f0(m.ev);$('rEq').textContent=f0(m.eq);
+  $('rW').textContent=pc(m.w,2);$('rTV').textContent=m.ev?pc(m.tv/m.ev):'-';
+  const wo=$('wOut');if(wo)wo.textContent=pc(m.w,2);
+  const L=[['Revenue','rev'],['EBIT','ebit'],['EBITDA','ebitda'],['NOPAT','nopat'],['(+) D&A','da'],['(−) Capex','capex'],['(−) Increase in NWC','dn'],['Free cash flow (FCFF)','fcf'],['PV of FCFF','pv']];
+  $('fcfT').innerHTML=`<thead><tr><th></th>${[1,2,3,4,5].map(k=>`<th>FY${ly+k}E</th>`).join('')}</tr></thead><tbody>`+
+    L.map(([l,k])=>`<tr class="${k==='fcf'?'tot':''}"><td>${l}</td>${m.rows.map(r=>`<td>${f0(r[k])}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  const ws=[-2,-1,0,1,2].map(i=>m.w+i*.005),gs=[-2,-1,0,1,2].map(i=>m.g+i*.005);
+  $('senT').innerHTML=`<thead><tr><th>WACC \\ g</th>${gs.map(g=>`<th>${pc(g)}</th>`).join('')}</tr></thead><tbody>`+
+    ws.map((w,i)=>`<tr><th>${pc(w,2)}</th>${gs.map((g,j)=>`<td class="${i==2&&j==2?'c':''}">${w>g?usd(m.val(w,g).price):'n/a'}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+function setStatus(t,err){const s=$('dstatus');s.textContent=t;s.classList.toggle('err',!!err)}
+document.addEventListener('input',e=>{
+  const t=e.target,v=parseFloat(t.value);if(isNaN(v))return;
+  if(t.dataset.k){S.A[t.dataset.k][+t.dataset.i]=v}
+  else if(t.dataset.w){S.W[t.dataset.w]=v}
+  else if(t.id==='gIn'){S.g=v}else if(t.id==='mIn'){S.mult=v}else return;
+  render();
+});
+$('method').addEventListener('change',e=>{S.method=+e.target.value;render()});
+$('autoBtn').addEventListener('click',()=>{S.A=autoA(S.co,S.g);buildInputs();render();setStatus(`Assumptions reset to auto values from ${S.co.ticker}'s history.`)});
+$('cscoBtn').addEventListener('click',()=>{S={co:CISCO,A:clone(CISCO_A),W:clone(CISCO_W),g:2,mult:23.4,method:3};buildInputs();render();setStatus('Showing Cisco Systems (FY2022–FY2026 actuals) with our RSM332 base case.')});
+const keyIn=$('apikey');
+try{keyIn.value=localStorage.getItem('dl-fmp')||''}catch(e){}
+keyIn.addEventListener('change',()=>{try{localStorage.setItem('dl-fmp',keyIn.value.trim())}catch(e){}});
+async function getJ(path,tk,key){
+  const r=await fetch(`https://financialmodelingprep.com/stable/${path}?symbol=${encodeURIComponent(tk)}&limit=5&apikey=${encodeURIComponent(key)}`);
+  if(!r.ok)throw new Error(r.status===401||r.status===403?'the API key was rejected or this ticker is not on the free plan':`the data service answered ${r.status}`);
+  const j=await r.json();
+  if(!Array.isArray(j)){throw new Error(String((j&&(j['Error Message']||j.message))||'unexpected response').slice(0,140))}
+  return j;
+}
+$('tkForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const tk=$('tk').value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');
+  if(!tk)return;
+  const key=keyIn.value.trim()||DEFAULT_KEY;
+  if(!key){setStatus('Add a free Financial Modeling Prep API key under "Data source settings" to load live data.',true);$('dstatus').nextElementSibling.open=true;return}
+  setStatus(`Loading ${tk}…`);
+  try{
+    const [inc,bs,cf,pr]=await Promise.all([getJ('income-statement',tk,key),getJ('balance-sheet-statement',tk,key),getJ('cash-flow-statement',tk,key),getJ('profile',tk,key)]);
+    if(inc.length<2||!pr.length)throw new Error('not enough annual statements were returned');
+    const yr=x=>parseInt(x.fiscalYear||String(x.date).slice(0,4),10);
+    const by=(a)=>Object.fromEntries(a.map(x=>[yr(x),x]));
+    const B=by(bs),C=by(cf);
+    const I=inc.filter(x=>B[yr(x)]&&C[yr(x)]).sort((a,b)=>yr(a)-yr(b)).slice(-5);
+    if(I.length<2)throw new Error('the statements could not be matched by year');
+    const M=1e6,p=pr[0],num=v=>+v||0;
+    const co={name:String(p.companyName||tk),ticker:tk,years:I.map(yr),rev:[],cogs:[],opex:[],da:[],taxr:[],capex:[],nwc:[]};
+    I.forEach(x=>{const b=B[yr(x)],c=C[yr(x)];
+      const rev=num(x.revenue)/M,cogs=num(x.costOfRevenue)/M,ebit=num(x.operatingIncome)/M;
+      co.rev.push(rev);co.cogs.push(cogs);co.opex.push(rev-cogs-ebit);
+      co.da.push(Math.abs(num(c.depreciationAndAmortization||x.depreciationAndAmortization))/M);
+      const pt=num(x.incomeBeforeTax);co.taxr.push(pt>0?Math.min(.4,Math.max(0,num(x.incomeTaxExpense)/pt)):.21);
+      co.capex.push(Math.abs(num(c.capitalExpenditure))/M);
+      co.nwc.push(((num(b.totalCurrentAssets)-num(b.cashAndShortTermInvestments||b.cashAndCashEquivalents))-(num(b.totalCurrentLiabilities)-num(b.shortTermDebt)))/M);
+    });
+    if(co.rev.some(v=>!(v>0)))throw new Error('revenue is missing for some years');
+    const lb=B[co.years[co.years.length-1]],lx=I[I.length-1];
+    co.price=num(p.price);co.cash=num(lb.cashAndCashEquivalents)/M;co.debt=num(lb.totalDebt)/M;
+    co.shares=co.price?num(p.marketCap)/co.price/M:num(lx.weightedAverageShsOutDil)/M;
+    const mcap=num(p.marketCap)/M,ie=Math.abs(num(lx.interestExpense))/M;
+    const W=clone(S.W);
+    if(p.beta)W.beta=+Math.min(3,Math.max(.3,num(p.beta))).toFixed(2);
+    if(co.debt>0&&ie>0)W.kd=+Math.min(12,Math.max(2,ie/co.debt*100)).toFixed(2);
+    W.tr=+(avg(last3(co.taxr))*100).toFixed(1);
+    W.dc=+(mcap+co.debt>0?co.debt/(mcap+co.debt)*100:0).toFixed(1);
+    S={co,A:autoA(co,S.g),W,g:S.g,mult:S.mult,method:S.method};
+    buildInputs();render();
+    setStatus(`Loaded ${co.name} (${tk}), FY${co.years[0]}–FY${co.years[co.years.length-1]}. Assumptions are auto-filled from history; edit any of them. Keep the exit multiple realistic for this company.`);
+  }catch(err){
+    const msg=err&&err.message&&err.message!=='Failed to fetch'?err.message:'the data service could not be reached (live data works on the hosted site, not in this preview)';
+    setStatus(`Couldn't load ${tk}: ${msg}.`,true);
+  }
+});
+buildInputs();render();
+}
+</script>
+</body>
+</html>
