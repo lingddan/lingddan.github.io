@@ -36,7 +36,10 @@ nav b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;margin
 nav a{text-decoration:none;font-size:14px;color:var(--mute);padding:8px 0}
 nav a:hover,nav a:focus-visible{color:var(--ver)}
 .hero{background:linear-gradient(170deg,#cfc8dc 0%,#e6cfd3 55%,#efc9bd 100%);color:var(--plum)}
-.hero .wrap{padding-block:clamp(24px,6vw,72px)}
+.hero .wrap{padding-block:clamp(24px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .me{margin:0;width:clamp(200px,28vw,340px)}
+.hero .me img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid rgba(255,255,255,.55);box-shadow:0 24px 48px -24px rgba(42,34,48,.45)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .me{order:-1;width:160px}}
 .hero h1{font-size:clamp(64px,10vw,124px);line-height:.92;margin-bottom:18px}
 .hero h1 i{font-style:italic}
 .hero p{font-size:17px;max-width:32em;margin:0 0 26px;color:#43384a}
@@ -171,6 +174,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
       </div>
       <ul class="tags"><li>Equity research</li><li>Valuation</li><li>Python · Stata</li><li>Capital IQ · Bloomberg</li></ul>
     </div>
+    <figure class="me"><img src="img/headshot.jpg" alt="Portrait of Dani Lo" width="800" height="800"></figure>
   </div>
 </header>
 
